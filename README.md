@@ -6,8 +6,8 @@ donttest checks, on x86 and on arm64.
 
 Each image is called an *arm*. An arm is R-devel built with `build-R` and
 `Rconf` from the [CRAN QA tree][qa-tree], on Debian testing with the system
-libraries of AASC's [`rcheckserver`][aasc]. Every arm is rebuilt from scratch
-each day and published. An arm differs from the `reference` arm in the BLAS,
+libraries of AASC's [`rcheckserver`][aasc]. Every arm but `atlas` is rebuilt
+from scratch each day and published. An arm differs from the `reference` arm in the BLAS,
 the compilers, a configure option or the CPU architecture, so a difference in
 a check result can be traced to that change.
 
@@ -61,13 +61,14 @@ flowchart BT
     build --> arm64
 ```
 
-There are thirteen arms. Each one changes a single thing against `reference`.
+There are thirteen arms, and twelve of them are built each day. Each one
+changes a single thing against `reference`.
 
 | Arm | What it changes | Passed to `Rconf` |
 |---|---|---|
 | `reference` | Nothing. R's own BLAS and LAPACK, Debian's GCC. | `-bi` |
 | `openblas` | Serial OpenBLAS 0.3.29, with its LAPACK | `-bo` |
-| `atlas` | ATLAS 3.10.3, with its LAPACK 3.11.0 | `--with-blas=-lblas --with-lapack=-llapack` |
+| `atlas` | ATLAS 3.10.3, with its LAPACK 3.11.0. Not built each day. | `--with-blas=-lblas --with-lapack=-llapack` |
 | `mkl` | Serial Intel MKL 2026.1, BLAS and LAPACK | `-bm` |
 | `blis` | Serial BLIS 2.1, with Debian's LAPACK 3.12.1 | `--with-blas=-lblas --with-lapack=-llapack` |
 | `blisfedora` | The BLIS and LAPACK binaries from Fedora's `blis-2.0-5` and `lapack-3.12.0-11` packages, the ones CRAN uses | `--with-blas=-lblas --with-lapack=-llapack` |
@@ -88,7 +89,9 @@ files.
 
 CRAN's [list of issue kinds][issue-kinds] changes often. Regular ATLAS runs
 stopped on 2026-09-01, according to the [notes on the BLAS checks][rblas],
-and BLIS joined the list. You can fetch the current list in R.
+and BLIS joined the list. So the daily build leaves `atlas` out. Naming it in
+the publish workflow's `arms` input still builds and publishes it. You can
+fetch the current list in R.
 
 ```r
 x <- readRDS(url("https://cran.r-project.org/web/checks/check_issues.rds"))
@@ -207,47 +210,48 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-10-14][daily-run]
-used R-devel r90673 on Debian testing, the CRAN snapshot of 2026-10-13 and
-CRAN's lists as of 2026-10-14 22:53 GMT.
+clang23 lists and rewrites this section. The [run of 2026-10-28][daily-run]
+used R-devel r90783 on Debian testing, the CRAN snapshot of 2026-10-27 and
+CRAN's lists as of 2026-10-28 22:59 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
-| OpenBLAS | `ausOpenData` 0.1.0 | re-building of vignette outputs: ERROR | not reproduced |
-| OpenBLAS | `ButtR` 1.1.1 | tests testthat.R: ERROR | not reproduced |
-| OpenBLAS | `htrSPRanalysis` 0.1.3 | re-building of vignette outputs: ERROR | not reproduced |
-| OpenBLAS | `netrics` 1.1.0 | tests testthat.R: ERROR | reproduced |
+| OpenBLAS | `brfinance` 0.9.0 | re-building of vignette outputs: ERROR | not reproduced |
 | OpenBLAS | `postshock` 0.2.1 | tests testthat.R: ERROR | reproduced |
-| OpenBLAS | `rpanel` 1.1-6.3 | tests testthat.R: ERROR | not reproduced |
-| OpenBLAS | `stm` 1.3.8 | re-building of vignette outputs: ERROR | not reproduced |
-| OpenBLAS | `timeperiodsR` 0.7.7 | re-building of vignette outputs: ERROR | not reproduced |
-| MKL | `fastPLS` 0.3 | tests testthat.R: ERROR | reproduced |
-| MKL | `postshock` 0.2.1 | tests testthat.R: ERROR | reproduced |
-| MKL | `spinebil` 1.0.5 | re-building of vignette outputs: ERROR | not reproduced |
-| BLIS | `BFS` 0.7.2 | tests testthat.R: ERROR | not reproduced |
-| BLIS | `ISwR` 2.0-12 | tests allexercises.Rout: NOTE; tests allscripts.Rout: NOTE | reproduced, part of it also in reference (`blis-fedora-haswell`, `blis-fedora-zen3`, `blis-zen3`)<br>partly reproduced, all of it also in reference (`blis-haswell`) |
-| BLIS | `micEconDistRay` 0.1-4 | tests appleProdFr86_test.Rout: NOTE | reproduced (`blis-fedora-haswell`)<br>not reproduced (`blis-fedora-zen3`, `blis-haswell`, `blis-zen3`) |
-| BLIS | `postshock` 0.2.1 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-zen3`)<br>not reproduced (`blis-haswell`, `blis-zen3`) |
-| BLIS | `rpanel` 1.1-6.3 | tests testthat.R: ERROR | not reproduced |
-| BLIS | `spatPomp` 1.1.0 | tests bm.Rout: NOTE; tests measles.Rout: NOTE | partly reproduced, all of it also in reference |
-| BLIS | `vaccineff` 1.0.3 | tests testthat.R: ERROR | not reproduced |
-| BLIS | `WpProj` 0.3 | tests testthat.R: ERROR | reproduced |
-| clang23 | `RecAssoRules` 1.0 | whether package can be installed: ERROR | reproduced |
-| clang23 | `timesift` 0.3.1 | whether package can be installed: ERROR | reproduced |
+| OpenBLAS | `wikkitidy` 0.1.14 | examples: ERROR | not reproduced |
+| MKL | `brfinance` 0.9.0 | re-building of vignette outputs: ERROR | not reproduced |
+| MKL | `INLAvaan` 0.3.3 | tests testthat.R: ERROR | not reproduced |
+| MKL | `postshock` 0.2.1 | tests testthat.R: ERROR | not reproduced |
+| MKL | `wikkitidy` 0.1.14 | examples: ERROR | not reproduced |
+| MKL | `wsMed` 1.2.0 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `INLAvaan` 0.3.3 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`)<br>not reproduced (`blis-haswell`, `blis-zen3`) |
+| BLIS | `ISwR` 2.0-12 | tests allexercises.Rout: NOTE; tests allscripts.Rout: NOTE | reproduced, part of it also in reference (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-zen3`)<br>partly reproduced, all of it also in reference (`blis-haswell`) |
+| BLIS | `micEconDistRay` 0.1-4 | tests appleProdFr86_test.Rout: NOTE | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`)<br>not reproduced (`blis-fedora-zen3`, `blis-haswell`, `blis-zen3`) |
+| BLIS | `postshock` 0.2.1 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`)<br>not reproduced (`blis-haswell`, `blis-zen3`) |
+| BLIS | `PSAboot` 1.3.9 | re-building of vignette outputs: ERROR | not reproduced |
+| clang23 | none listed | | |
+
+The MKL checks ran on an AMD EPYC 7763. MKL runs its AVX2 and AVX-512 code
+only on Intel CPUs, so an MKL result can change with the runner.
 
 A BLIS entry is checked once for each BLIS build and kernel set. `blis-zen3`
 is Debian's BLIS with the zen3 kernels, and `blis-fedora-haswell` is Fedora's
 BLIS and LAPACK, as at CRAN, with the haswell kernels.
 
-No results came from `blis-fedora-skx` and `blis-skx` this time.
+No results came from `blis-skx` this time.
 
-These entries changed since the run of 2026-10-14.
+These entries changed since the run of 2026-10-27.
 
-- `postshock` on the MKL list went from "not reproduced" to "reproduced".
-- `melodi` left the BLIS list.
-- `melodi` left the OpenBLAS list.
+- `PSAboot` on the BLIS list went from "reproduced" to "not reproduced" in
+  `blis-fedora-haswell`.
+- `wikkitidy` on the MKL list went from "partly reproduced" to "not
+  reproduced".
+- `wsMed` joined the MKL list.
+- `wikkitidy` on the OpenBLAS list went from "partly reproduced" to "not
+  reproduced".
+- `spinebil` left the MKL list.
 
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/38652036024
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/40790050954
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
