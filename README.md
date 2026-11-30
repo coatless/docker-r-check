@@ -210,61 +210,57 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-11-29][daily-run]
-used R-devel r91005 on Debian testing, the CRAN snapshot of 2026-11-28 and
-CRAN's lists as of 2026-11-29 00:50 GMT.
+clang23 lists and rewrites this section. The [run of 2026-11-30][daily-run]
+used R-devel r91005 on Debian testing, the CRAN snapshot of 2026-11-29 and
+CRAN's lists as of 2026-11-30 00:52 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
-| OpenBLAS | `ordered` 0.2.1 | tests testthat.R: ERROR | reproduced |
-| OpenBLAS | `warbleR` 1.1.38 | re-building of vignette outputs: ERROR | not reproduced |
-| MKL | 143 packages | | 3 reproduced, 2 same step, different result, 4 partly reproduced, 5 different problem, 107 not reproduced, 22 check did not finish |
-| BLIS | `ISwR` 2.0-12 | tests allexercises.Rout: NOTE; tests allscripts.Rout: NOTE | reproduced, part of it also in reference (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-zen3`)<br>partly reproduced, all of it also in reference (`blis-haswell`, `blis-skx`) |
-| BLIS | `micEconDistRay` 0.1-4 | tests appleProdFr86_test.Rout: NOTE | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`)<br>not reproduced (`blis-fedora-zen3`, `blis-haswell`, `blis-skx`, `blis-zen3`) |
-| BLIS | `MixStable` 0.1.0 | dependencies in R code: NOTE; tests test_ecf.R: ERROR | partly reproduced, all of it also in reference |
-| BLIS | `netgwas` 1.14.5 | R code for possible problems: NOTE; tests testthat.R: ERROR | partly reproduced, all of it also in reference |
-| BLIS | `nycOpenData` 0.2.3 | re-building of vignette outputs: ERROR | not reproduced |
-| BLIS | `projpred` 3.0.0 | tests testthat.R: ERROR | different problem, all of it also in reference |
-| BLIS | `tsDyn` 11.0.6 | tests compare_tsDyn_vars.Rout: NOTE | reproduced (`blis-fedora-haswell`, `blis-fedora-zen3`)<br>not reproduced (`blis-fedora-skx`, `blis-haswell`, `blis-skx`, `blis-zen3`) |
+| OpenBLAS | 17 packages | | 2 reproduced, 1 different problem, 14 not reproduced |
+| MKL | 143 packages | | 3 reproduced, 1 same step, different result, 5 partly reproduced, 4 different problem, 126 not reproduced, 4 check did not finish |
+| BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not reproduced |
+| BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `occumb` 1.3.0 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `PLNmodels` 1.3.2 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `rstpm2` 1.7.1 | tests testthat.R: ERROR | not reproduced |
 | clang23 | none listed | | |
 
-The MKL checks ran on an Intel Xeon 6975P-C, except `adas.utils`, `AIPW`,
-`ardlverse`, `bases`, `datawizard`, `devRate`, `DImodels`, `drlate`,
-`forecast`, `fpc`, `GauPro`, `GeoModels`, `IsingSampler`, `ivgets`, `ivreg2r`,
-`joineRML`, `mashr`, `Matrix`, `mboost`, `MetaHD`, `mvardlurt`, `Nestimate`,
-`netgwas`, `nlme`, `probably`, `progressify`, `Proximum`, `qte`, `rsvd`,
-`sampleSelection`, `scan`, `scorecraft`, `specr`, `SVEMnet`, `tabxplor`,
-`tern`, `WALS`, `wdsmatch`, `whatifbandit` and `workflows` on an AMD EPYC 7763
-and `circumplex`, `fbardl`, `gllvmTMB`, `lingamr`, `mkin`, `ordered`,
-`riskdiff`, `sfa` and `tsissm` on an Intel Xeon 6973P-C. MKL runs its AVX2 and
-AVX-512 code only on Intel CPUs, so an MKL result can change with the runner.
+The MKL checks ran on an Intel Xeon 6975P-C, except `bayesDP`, `clubSandwich`,
+`cpr`, `drmTMB`, `FCUSUM`, `fixest`, `gets`, `grplasso`, `hdrm`, `kappalab`,
+`list`, `logbin`, `MFF`, `mlr3learners`, `multipleITScontrol`, `oalasso`,
+`panglm`, `power4mome`, `rBiasCorrection`, `RMTIF`, `rray`, `scpi`,
+`simhelpers`, `spCF`, `tf`, `twdtw`, `VCMoE` and `xplainfi` on an INTEL XEON
+PLATINUM 8573C, `arm`, `betaregscale`, `disaggR`, `dynamac`,
+`gaussianprocesses`, `ggfacto`, `janusplot`, `koma`, `metafrontier`, `MFPCA`,
+`netmatchRI`, `offsetreg`, `psychonetrics`, `RCTCovAdj`, `scdhlm`, `semfindr`,
+`targeted`, `tidysynthesis`, `wildmeta` and `zfit` on an AMD EPYC 9V45,
+`AIPW`, `devRate`, `fpc`, `ivgets`, `Matrix`, `Nestimate`, `progressify`,
+`sampleSelection`, `SVEMnet` and `wdsmatch` on an AMD EPYC 7763 and
+`bootImpute`, `fastphylosig`, `gips`, `lcc`, `miLAG`, `OneSampleMR`,
+`reintervals`, `semTests` and `trending` on an AMD EPYC 9V74. MKL runs its
+AVX2 and AVX-512 code only on Intel CPUs, so an MKL result can change with the
+runner.
 
-A BLIS entry is checked once for each BLIS build and kernel set. `blis-zen3`
-is Debian's BLIS with the zen3 kernels, and `blis-fedora-haswell` is Fedora's
-BLIS and LAPACK, as at CRAN, with the haswell kernels.
+No results came from `blis-skx` this time.
 
-These entries changed since the run of 2026-11-28.
+These entries changed since the run of 2026-11-29.
 
-- `netgwas` on the BLIS list went from "partly reproduced" to "partly
-  reproduced, all of it also in reference" in `blis-fedora-haswell`,
-  `blis-fedora-skx`, `blis-fedora-zen3`, `blis-haswell` and `blis-zen3`.
-- `bayesDP` joined the MKL list.
-- `Conigrave` joined the MKL list.
-- `embed` joined the MKL list.
-- `fpc` on the MKL list went from "partly reproduced, part of it also in
-  reference" to "reproduced, all of it also in reference".
-- `joineRML` joined the MKL list.
-- `mlrCPO` on the MKL list went from "different problem" to "different
-  problem, all of it also in reference".
-- `Nestimate` joined the MKL list.
-- `netgwas` on the MKL list went from "partly reproduced" to "partly
-  reproduced, all of it also in reference".
-- `OneSampleMR` joined the MKL list.
-- `predictmeans` joined the MKL list.
-- `qte` joined the MKL list.
-- 2 more are in the run's report.
+- `COMPoissonReg` joined the BLIS list.
+- `geosmooth` joined the BLIS list.
+- `occumb` joined the BLIS list.
+- `PLNmodels` joined the BLIS list.
+- `rstpm2` joined the BLIS list.
+- `gips` on the MKL list went from "reproduced" to "not reproduced".
+- `semfindr` on the MKL list went from "same step, different result" to "not
+  reproduced".
+- `blockRAR` joined the OpenBLAS list.
+- `CondMVT` joined the OpenBLAS list.
+- `dplR` joined the OpenBLAS list.
+- `fastphylosig` joined the OpenBLAS list.
+- `fitdistrplus` joined the OpenBLAS list.
+- 19 more are in the run's report.
 
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/46209043130
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/46336873478
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
