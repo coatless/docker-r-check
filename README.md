@@ -210,14 +210,14 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-12-01][daily-run]
-used R-devel r91012 on Debian testing, the CRAN snapshot of 2026-11-30 and
-CRAN's lists as of 2026-12-01 09:50 GMT.
+clang23 lists and rewrites this section. The [run of 2026-12-02][daily-run]
+used R-devel r91021 on Debian testing, the CRAN snapshot of 2026-12-01 and
+CRAN's lists as of 2026-12-02 16:07 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
-| OpenBLAS | 17 packages | | 1 reproduced, 1 different problem, 15 not reproduced |
-| MKL | 26 packages | | 8 reproduced, 1 partly reproduced, 1 different problem, 7 not reproduced, 9 check did not finish |
+| OpenBLAS | 18 packages | | 2 reproduced, 1 different problem, 15 not reproduced |
+| MKL | 26 packages | | 8 reproduced, 2 partly reproduced, 1 different problem, 15 not reproduced |
 | BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not reproduced |
 | BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not reproduced |
 | BLIS | `occumb` 1.3.0 | tests testthat.R: ERROR | not reproduced |
@@ -225,33 +225,20 @@ CRAN's lists as of 2026-12-01 09:50 GMT.
 | BLIS | `rstpm2` 1.7.1 | tests testthat.R: ERROR | not reproduced |
 | clang23 | none listed | | |
 
-The MKL checks ran on an AMD EPYC 9V74, except `adlaplace`, `cdtr`,
+The MKL checks ran on an AMD EPYC 9V45, except `adlaplace`, `cdtr`,
 `cvxoptdes`, `fitHeavyTail`, `immunarch`, `magi`, `MMEFM`, `qcluster` and
-`SynergyLMM` on an AMD EPYC 7763. MKL runs its AVX2 and AVX-512 code only on
-Intel CPUs, so an MKL result can change with the runner.
+`SynergyLMM` on an Intel Xeon 6975P-C and `bbmle`, `Crossover`, `eigencore`,
+`GeoModels`, `lfc`, `mig`, `popdemo` and `sca` on an AMD EPYC 7763. MKL runs
+its AVX2 and AVX-512 code only on Intel CPUs, so an MKL result can change with
+the runner.
 
-Not every image is from that build. `openblas` has R-devel r91005, built on
-2026-11-30.
+No results came from `blis-fedora-skx` and `blis-skx` this time.
 
-No results came from `blis-fedora-skx` this time.
+These entries changed since the run of 2026-12-01.
 
-These entries changed since the run of 2026-11-30.
+- `DBItest` joined the OpenBLAS list.
 
-- `adlaplace` joined the MKL list.
-- `AnimalSequences` joined the MKL list.
-- `bbmle` joined the MKL list.
-- `cdtr` joined the MKL list.
-- `cifti` joined the MKL list.
-- `Crossover` joined the MKL list.
-- `cvxoptdes` joined the MKL list.
-- `dbd` joined the MKL list.
-- `eigencore` joined the MKL list.
-- `fitHeavyTail` joined the MKL list.
-- `fungible` joined the MKL list.
-- `immunarch` joined the MKL list.
-- 156 more are in the run's report.
-
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/46628213552
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/46924300467
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
