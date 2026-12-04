@@ -210,14 +210,14 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-12-02][daily-run]
-used R-devel r91021 on Debian testing, the CRAN snapshot of 2026-12-01 and
-CRAN's lists as of 2026-12-02 16:07 GMT.
+clang23 lists and rewrites this section. The [run of 2026-12-03][daily-run]
+used R-devel r91024 on Debian testing, the CRAN snapshot of 2026-12-02 and
+CRAN's lists as of 2026-12-03 20:52 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
 | OpenBLAS | 18 packages | | 2 reproduced, 1 different problem, 15 not reproduced |
-| MKL | 26 packages | | 8 reproduced, 2 partly reproduced, 1 different problem, 15 not reproduced |
+| MKL | 26 packages | | 10 reproduced, 1 partly reproduced, 1 different problem, 14 not reproduced |
 | BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not reproduced |
 | BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not reproduced |
 | BLIS | `occumb` 1.3.0 | tests testthat.R: ERROR | not reproduced |
@@ -226,19 +226,25 @@ CRAN's lists as of 2026-12-02 16:07 GMT.
 | clang23 | none listed | | |
 
 The MKL checks ran on an AMD EPYC 9V45, except `adlaplace`, `cdtr`,
-`cvxoptdes`, `fitHeavyTail`, `immunarch`, `magi`, `MMEFM`, `qcluster` and
-`SynergyLMM` on an Intel Xeon 6975P-C and `bbmle`, `Crossover`, `eigencore`,
-`GeoModels`, `lfc`, `mig`, `popdemo` and `sca` on an AMD EPYC 7763. MKL runs
-its AVX2 and AVX-512 code only on Intel CPUs, so an MKL result can change with
-the runner.
+`cvxoptdes`, `eigencore`, `GeoModels`, `lfc`, `mig`, `popdemo` and
+`SynergyLMM` on an Intel Xeon 6975P-C and `bbmle`, `Crossover`, `DBItest`,
+`fungible`, `ISwR`, `mermboost`, `polspline` and `sca` on an AMD EPYC 9V74.
+MKL runs its AVX2 and AVX-512 code only on Intel CPUs, so an MKL result can
+change with the runner.
 
-No results came from `blis-fedora-skx` and `blis-skx` this time.
+These entries changed since the run of 2026-12-02.
 
-These entries changed since the run of 2026-12-01.
+- `DBItest` joined the MKL list.
+- `fitHeavyTail` on the MKL list went from "not reproduced" to "reproduced".
+- `magi` on the MKL list went from "partly reproduced, all of it also in
+  reference" to "reproduced, part of it also in reference".
+- `mig` on the MKL list went from "reproduced" to "not reproduced".
+- `MMEFM` on the MKL list went from "not reproduced" to "reproduced".
+- `popdemo` on the MKL list went from "reproduced" to "not reproduced".
+- `qcluster` on the MKL list went from "not reproduced" to "reproduced".
+- `rhymer` left the MKL list.
 
-- `DBItest` joined the OpenBLAS list.
-
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/46924300467
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/47201373523
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
