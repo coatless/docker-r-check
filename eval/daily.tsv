@@ -1,80 +1,79 @@
-# run of 2026-12-05
+# run of 2026-12-06
 kind	package	version	job	cran	verdict
-BLIS	COMPoissonReg	0.8.2	blis-fedora-haswell	re-building of vignette outputs: ERROR	not reproduced
-BLIS	COMPoissonReg	0.8.2	blis-fedora-skx	re-building of vignette outputs: ERROR	not reproduced
-BLIS	COMPoissonReg	0.8.2	blis-fedora-zen3	re-building of vignette outputs: ERROR	not reproduced
-BLIS	COMPoissonReg	0.8.2	blis-haswell	re-building of vignette outputs: ERROR	not reproduced
+BLIS	COMPoissonReg	0.8.2	blis-fedora-haswell	re-building of vignette outputs: ERROR	not checked
+BLIS	COMPoissonReg	0.8.2	blis-fedora-skx	re-building of vignette outputs: ERROR	not checked
+BLIS	COMPoissonReg	0.8.2	blis-fedora-zen3	re-building of vignette outputs: ERROR	not checked
+BLIS	COMPoissonReg	0.8.2	blis-haswell	re-building of vignette outputs: ERROR	not checked
 BLIS	COMPoissonReg	0.8.2	blis-skx	re-building of vignette outputs: ERROR	not checked
-BLIS	COMPoissonReg	0.8.2	blis-zen3	re-building of vignette outputs: ERROR	not reproduced
-BLIS	geosmooth	0.2.1	blis-fedora-haswell	tests testthat.R: ERROR	not reproduced
-BLIS	geosmooth	0.2.1	blis-fedora-skx	tests testthat.R: ERROR	not reproduced
-BLIS	geosmooth	0.2.1	blis-fedora-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	geosmooth	0.2.1	blis-haswell	tests testthat.R: ERROR	not reproduced
+BLIS	COMPoissonReg	0.8.2	blis-zen3	re-building of vignette outputs: ERROR	not checked
+BLIS	geosmooth	0.2.1	blis-fedora-haswell	tests testthat.R: ERROR	not checked
+BLIS	geosmooth	0.2.1	blis-fedora-skx	tests testthat.R: ERROR	not checked
+BLIS	geosmooth	0.2.1	blis-fedora-zen3	tests testthat.R: ERROR	not checked
+BLIS	geosmooth	0.2.1	blis-haswell	tests testthat.R: ERROR	not checked
 BLIS	geosmooth	0.2.1	blis-skx	tests testthat.R: ERROR	not checked
-BLIS	geosmooth	0.2.1	blis-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	occumb	1.3.0	blis-fedora-haswell	tests testthat.R: ERROR	not reproduced
-BLIS	occumb	1.3.0	blis-fedora-skx	tests testthat.R: ERROR	not reproduced
-BLIS	occumb	1.3.0	blis-fedora-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	occumb	1.3.0	blis-haswell	tests testthat.R: ERROR	not reproduced
+BLIS	geosmooth	0.2.1	blis-zen3	tests testthat.R: ERROR	not checked
+BLIS	occumb	1.3.0	blis-fedora-haswell	tests testthat.R: ERROR	not checked
+BLIS	occumb	1.3.0	blis-fedora-skx	tests testthat.R: ERROR	not checked
+BLIS	occumb	1.3.0	blis-fedora-zen3	tests testthat.R: ERROR	not checked
+BLIS	occumb	1.3.0	blis-haswell	tests testthat.R: ERROR	not checked
 BLIS	occumb	1.3.0	blis-skx	tests testthat.R: ERROR	not checked
-BLIS	occumb	1.3.0	blis-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	PLNmodels	1.3.2	blis-fedora-haswell	tests testthat.R: ERROR	not reproduced
-BLIS	PLNmodels	1.3.2	blis-fedora-skx	tests testthat.R: ERROR	not reproduced
-BLIS	PLNmodels	1.3.2	blis-fedora-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	PLNmodels	1.3.2	blis-haswell	tests testthat.R: ERROR	not reproduced
+BLIS	occumb	1.3.0	blis-zen3	tests testthat.R: ERROR	not checked
+BLIS	PLNmodels	1.3.2	blis-fedora-haswell	tests testthat.R: ERROR	not checked
+BLIS	PLNmodels	1.3.2	blis-fedora-skx	tests testthat.R: ERROR	not checked
+BLIS	PLNmodels	1.3.2	blis-fedora-zen3	tests testthat.R: ERROR	not checked
+BLIS	PLNmodels	1.3.2	blis-haswell	tests testthat.R: ERROR	not checked
 BLIS	PLNmodels	1.3.2	blis-skx	tests testthat.R: ERROR	not checked
-BLIS	PLNmodels	1.3.2	blis-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	rstpm2	1.7.1	blis-fedora-haswell	tests testthat.R: ERROR	not reproduced
-BLIS	rstpm2	1.7.1	blis-fedora-skx	tests testthat.R: ERROR	not reproduced
-BLIS	rstpm2	1.7.1	blis-fedora-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	rstpm2	1.7.1	blis-haswell	tests testthat.R: ERROR	not reproduced
+BLIS	PLNmodels	1.3.2	blis-zen3	tests testthat.R: ERROR	not checked
+BLIS	rstpm2	1.7.1	blis-fedora-haswell	tests testthat.R: ERROR	not checked
+BLIS	rstpm2	1.7.1	blis-fedora-skx	tests testthat.R: ERROR	not checked
+BLIS	rstpm2	1.7.1	blis-fedora-zen3	tests testthat.R: ERROR	not checked
+BLIS	rstpm2	1.7.1	blis-haswell	tests testthat.R: ERROR	not checked
 BLIS	rstpm2	1.7.1	blis-skx	tests testthat.R: ERROR	not checked
-BLIS	rstpm2	1.7.1	blis-zen3	tests testthat.R: ERROR	not reproduced
-BLIS	VFP	1.5	blis-fedora-haswell	tests testthat.R: ERROR	reproduced
-BLIS	VFP	1.5	blis-fedora-skx	tests testthat.R: ERROR	reproduced
-BLIS	VFP	1.5	blis-fedora-zen3	tests testthat.R: ERROR	reproduced
-BLIS	VFP	1.5	blis-haswell	tests testthat.R: ERROR	not reproduced
+BLIS	rstpm2	1.7.1	blis-zen3	tests testthat.R: ERROR	not checked
+BLIS	VFP	1.5	blis-fedora-haswell	tests testthat.R: ERROR	not checked
+BLIS	VFP	1.5	blis-fedora-skx	tests testthat.R: ERROR	not checked
+BLIS	VFP	1.5	blis-fedora-zen3	tests testthat.R: ERROR	not checked
+BLIS	VFP	1.5	blis-haswell	tests testthat.R: ERROR	not checked
 BLIS	VFP	1.5	blis-skx	tests testthat.R: ERROR	not checked
-BLIS	VFP	1.5	blis-zen3	tests testthat.R: ERROR	reproduced
-MKL	adlaplace	0.7.5	mkl	tests testthat.R: ERROR	not reproduced
-MKL	AnimalSequences	0.2.0	mkl	examples: ERROR	not reproduced
-MKL	bbmle	1.0.26	mkl	tests profbound.Rout: NOTE	reproduced
-MKL	cdtr	0.2.0	mkl	tests testthat.R: ERROR	not reproduced
-MKL	cifti	0.5.0	mkl	re-building of vignette outputs: ERROR	not reproduced
-MKL	Crossover	0.1-22	mkl	R code for possible problems: NOTE; tests testthat.R: ERROR	partly reproduced, all of it also in reference
-MKL	cvxoptdes	1.0.1	mkl	examples: ERROR	not reproduced
-MKL	dbd	0.0-22	mkl	Rd files: NOTE; examples: ERROR	partly reproduced, all of it also in reference
-MKL	eigencore	1.0.3	mkl	tests testthat.R: ERROR	not reproduced
-MKL	fitHeavyTail	0.2.0	mkl	tests testthat.R: ERROR	not reproduced
-MKL	fungible	2.4.8	mkl	examples: ERROR	different problem
-MKL	GeoModels	2.3.0	mkl	examples: ERROR	reproduced
-MKL	immunarch	0.11.0	mkl	examples: ERROR	not reproduced
-MKL	ISwR	2.0-12	mkl	tests allexercises.Rout: NOTE; tests allscripts.Rout: NOTE	reproduced, part of it also in reference
-MKL	lfc	0.2.4	mkl	re-building of vignette outputs: ERROR	not reproduced
-MKL	magi	1.2.5	mkl	R code for possible problems: NOTE; tests testthat.R: ERROR	partly reproduced, all of it also in reference
-MKL	mermboost	0.1.2	mkl	examples: ERROR	not reproduced
-MKL	mig	2.0	mkl	tests tinytest.R: ERROR	reproduced
-MKL	MMEFM	0.1.1	mkl	examples: ERROR; tests testthat.R: ERROR	not reproduced
-MKL	polspline	1.1.25	mkl	examples: ERROR	not reproduced
-MKL	popdemo	1.3-4	mkl	examples: ERROR	reproduced
-MKL	qcluster	3.0.0	mkl	tests testthat.R: ERROR	not reproduced
-MKL	sca	0.9-3	mkl	tests artif3.R: ERROR	not reproduced
-MKL	SynergyLMM	1.1.4	mkl	examples: ERROR	not reproduced
-MKL	wsMed	1.2.2	mkl	tests testthat.R: ERROR	not reproduced
-OpenBLAS	blockRAR	1.0.3	openblas	tests testthat.R: ERROR	not reproduced
-OpenBLAS	CondMVT	0.1.1	openblas	examples: ERROR	not reproduced
-OpenBLAS	dplR	1.8.0	openblas	tests testthat.R: ERROR	not reproduced
-OpenBLAS	fastphylosig	0.3.5	openblas	tests testthat.R: ERROR	not reproduced
-OpenBLAS	fitdistrplus	1.2-6	openblas	re-building of vignette outputs: ERROR	not reproduced
-OpenBLAS	gamair	1.0-2	openblas	examples: ERROR	not reproduced
-OpenBLAS	GDILM.SIR	1.2.1	openblas	examples: ERROR	not reproduced
-OpenBLAS	KGode	1.0.5	openblas	examples: ERROR	not reproduced
-OpenBLAS	LaplacesDemon	16.1.8	openblas	examples: ERROR	not reproduced
-OpenBLAS	mtaOpenData	0.1.1	openblas	re-building of vignette outputs: ERROR	not reproduced
-OpenBLAS	ordered	0.2.1	openblas	tests testthat.R: ERROR	reproduced, all of it also in reference
-OpenBLAS	panglm	1.7.0	openblas	tests testthat.R: ERROR	not reproduced
-OpenBLAS	stats4teaching	0.1.0	openblas	Rd files: NOTE; examples: ERROR	different problem, all of it also in reference
-OpenBLAS	stepR	2.1-11	openblas	tests tests.R: ERROR	not reproduced
-OpenBLAS	survival	3.8-13	openblas	tests concordance2.Rout: NOTE	not reproduced
-OpenBLAS	VertexWiseR	1.6.0	openblas	examples: ERROR	not reproduced
-OpenBLAS	xactonomial	1.2.2	openblas	tests testthat.R: ERROR	not reproduced
+BLIS	VFP	1.5	blis-zen3	tests testthat.R: ERROR	not checked
+MKL	adlaplace	0.7.5	mkl	tests testthat.R: ERROR	not checked
+MKL	AnimalSequences	0.2.0	mkl	examples: ERROR	not checked
+MKL	bbmle	1.0.26	mkl	tests profbound.Rout: NOTE	not checked
+MKL	cdtr	0.2.0	mkl	tests testthat.R: ERROR	not checked
+MKL	cifti	0.5.0	mkl	re-building of vignette outputs: ERROR	not checked
+MKL	Crossover	0.1-22	mkl	R code for possible problems: NOTE; tests testthat.R: ERROR	not checked
+MKL	cvxoptdes	1.0.1	mkl	examples: ERROR	not checked
+MKL	dbd	0.0-22	mkl	Rd files: NOTE; examples: ERROR	not checked
+MKL	eigencore	1.0.3	mkl	tests testthat.R: ERROR	not checked
+MKL	fitHeavyTail	0.2.0	mkl	tests testthat.R: ERROR	not checked
+MKL	fungible	2.4.8	mkl	examples: ERROR	not checked
+MKL	GeoModels	2.3.0	mkl	examples: ERROR	not checked
+MKL	immunarch	0.11.0	mkl	examples: ERROR	not checked
+MKL	ISwR	2.0-12	mkl	tests allexercises.Rout: NOTE; tests allscripts.Rout: NOTE	not checked
+MKL	lfc	0.2.4	mkl	re-building of vignette outputs: ERROR	not checked
+MKL	magi	1.2.5	mkl	R code for possible problems: NOTE; tests testthat.R: ERROR	not checked
+MKL	mermboost	0.1.2	mkl	examples: ERROR	not checked
+MKL	mig	2.0	mkl	tests tinytest.R: ERROR	not checked
+MKL	MMEFM	0.1.1	mkl	examples: ERROR; tests testthat.R: ERROR	not checked
+MKL	polspline	1.1.25	mkl	examples: ERROR	not checked
+MKL	popdemo	1.3-4	mkl	examples: ERROR	not checked
+MKL	qcluster	3.0.0	mkl	tests testthat.R: ERROR	not checked
+MKL	sca	0.9-3	mkl	tests artif3.R: ERROR	not checked
+MKL	SynergyLMM	1.1.4	mkl	examples: ERROR	not checked
+MKL	wsMed	1.2.2	mkl	tests testthat.R: ERROR	not checked
+OpenBLAS	blockRAR	1.0.3	openblas	tests testthat.R: ERROR	not checked
+OpenBLAS	CondMVT	0.1.1	openblas	examples: ERROR	not checked
+OpenBLAS	fastphylosig	0.3.5	openblas	tests testthat.R: ERROR	not checked
+OpenBLAS	fitdistrplus	1.2-6	openblas	re-building of vignette outputs: ERROR	not checked
+OpenBLAS	gamair	1.0-2	openblas	examples: ERROR	not checked
+OpenBLAS	GDILM.SIR	1.2.1	openblas	examples: ERROR	not checked
+OpenBLAS	KGode	1.0.5	openblas	examples: ERROR	not checked
+OpenBLAS	LaplacesDemon	16.1.8	openblas	examples: ERROR	not checked
+OpenBLAS	mtaOpenData	0.1.1	openblas	re-building of vignette outputs: ERROR	not checked
+OpenBLAS	ordered	0.2.1	openblas	tests testthat.R: ERROR	not checked
+OpenBLAS	panglm	1.7.0	openblas	tests testthat.R: ERROR	not checked
+OpenBLAS	stats4teaching	0.1.0	openblas	Rd files: NOTE; examples: ERROR	not checked
+OpenBLAS	stepR	2.1-11	openblas	tests tests.R: ERROR	not checked
+OpenBLAS	survival	3.8-13	openblas	tests concordance2.Rout: NOTE	not checked
+OpenBLAS	VertexWiseR	1.6.0	openblas	examples: ERROR	not checked
+OpenBLAS	xactonomial	1.2.2	openblas	tests testthat.R: ERROR	not checked
