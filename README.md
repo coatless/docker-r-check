@@ -210,31 +210,39 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-12-06][daily-run]
-used R-devel r91033 on Debian testing, the CRAN snapshot of 2026-12-05 and
-CRAN's lists as of 2026-12-06 00:51 GMT.
+clang23 lists and rewrites this section. The [run of 2026-12-07][daily-run]
+used R-devel r91036 on Debian testing, the CRAN snapshot of 2026-12-06 and
+CRAN's lists as of 2026-12-07 00:51 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
-| OpenBLAS | 16 packages | | 16 not checked |
-| MKL | 25 packages | | 25 not checked |
-| BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not checked |
-| BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not checked |
-| BLIS | `occumb` 1.3.0 | tests testthat.R: ERROR | not checked |
-| BLIS | `PLNmodels` 1.3.2 | tests testthat.R: ERROR | not checked |
-| BLIS | `rstpm2` 1.7.1 | tests testthat.R: ERROR | not checked |
-| BLIS | `VFP` 1.5 | tests testthat.R: ERROR | not checked |
+| OpenBLAS | 17 packages | | 1 reproduced, 1 different problem, 15 not reproduced |
+| MKL | 26 packages | | 2 reproduced, 3 partly reproduced, 1 different problem, 20 not reproduced |
+| BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not reproduced |
+| BLIS | `fds` 2.1 | examples: ERROR | not reproduced |
+| BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `INLAvaan` 0.4.2 | tests testthat.R: ERROR | reproduced (`blis-zen3`)<br>not reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-haswell`, `blis-skx`) |
+| BLIS | `occumb` 1.3.0 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `PLNmodels` 1.3.2 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `rstpm2` 1.7.1 | tests testthat.R: ERROR | not reproduced |
+| BLIS | `VFP` 1.5 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-zen3`)<br>not reproduced (`blis-haswell`, `blis-skx`) |
 | clang23 | none listed | | |
 
-No results came from `blis-fedora-haswell`, `blis-fedora-skx`,
-`blis-fedora-zen3`, `blis-haswell`, `blis-skx`, `blis-zen3`, `mkl` and
-`openblas` this time.
+The MKL checks ran on an Intel Xeon 6975P-C. MKL runs its AVX2 and AVX-512
+code only on Intel CPUs, so an MKL result can change with the runner.
 
-These entries changed since the run of 2026-12-05.
+A BLIS entry is checked once for each BLIS build and kernel set. `blis-zen3`
+is Debian's BLIS with the zen3 kernels, and `blis-fedora-haswell` is Fedora's
+BLIS and LAPACK, as at CRAN, with the haswell kernels.
 
-- `dplR` left the OpenBLAS list.
+These entries changed since the run of 2026-12-06.
 
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/47593216097
+- `fds` joined the BLIS list.
+- `INLAvaan` joined the BLIS list.
+- `fds` joined the MKL list.
+- `fds` joined the OpenBLAS list.
+
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/47729754618
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
