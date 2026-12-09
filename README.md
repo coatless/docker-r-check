@@ -210,14 +210,14 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-12-08][daily-run]
-used R-devel r91042 on Debian testing, the CRAN snapshot of 2026-12-07 and
-CRAN's lists as of 2026-12-08 06:50 GMT.
+clang23 lists and rewrites this section. The [run of 2026-12-09][daily-run]
+used R-devel r91044 on Debian testing, the CRAN snapshot of 2026-12-08 and
+CRAN's lists as of 2026-12-09 04:51 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
-| OpenBLAS | 16 packages | | 1 different problem, 15 not reproduced |
-| MKL | 26 packages | | 3 reproduced, 3 partly reproduced, 1 different problem, 10 not reproduced, 9 check did not finish |
+| OpenBLAS | 17 packages | | 2 different problem, 15 not reproduced |
+| MKL | 26 packages | | 9 reproduced, 1 partly reproduced, 1 different problem, 15 not reproduced |
 | BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not reproduced |
 | BLIS | `fds` 2.1 | examples: ERROR | not reproduced |
 | BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not reproduced |
@@ -228,26 +228,32 @@ CRAN's lists as of 2026-12-08 06:50 GMT.
 | BLIS | `VFP` 1.5 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-zen3`)<br>not reproduced (`blis-haswell`, `blis-skx`) |
 | clang23 | none listed | | |
 
-The MKL checks ran on an AMD EPYC 7763, except `AnimalSequences`, `cifti`,
-`dbd`, `fitHeavyTail`, `immunarch`, `magi`, `MMEFM`, `qcluster` and `wsMed` on
-an Intel Xeon 6975P-C and `bbmle`, `Crossover`, `eigencore`, `fungible`,
-`ISwR`, `mermboost`, `polspline` and `sca` on an AMD EPYC 9V45. MKL runs its
-AVX2 and AVX-512 code only on Intel CPUs, so an MKL result can change with the
-runner.
+The MKL checks ran on an AMD EPYC 7763, except `adlaplace`, `cdtr`,
+`cvxoptdes`, `fitHeavyTail`, `immunarch`, `magi`, `MMEFM`, `qcluster` and
+`thief` on an AMD EPYC 9V74 and `bbmle`, `Crossover`, `fds`, `GeoModels`,
+`lfc`, `mig`, `popdemo` and `SynergyLMM` on an Intel Xeon 6975P-C. MKL runs
+its AVX2 and AVX-512 code only on Intel CPUs, so an MKL result can change with
+the runner.
 
 A BLIS entry is checked once for each BLIS build and kernel set. `blis-zen3`
 is Debian's BLIS with the zen3 kernels, and `blis-fedora-haswell` is Fedora's
 BLIS and LAPACK, as at CRAN, with the haswell kernels.
 
-These entries changed since the run of 2026-12-07.
+These entries changed since the run of 2026-12-08.
 
-- `bbmle` on the MKL list went from "not reproduced" to "reproduced".
-- `ISwR` on the MKL list went from "reproduced, part of it also in reference"
-  to "reproduced, all of it also in reference".
-- `mermboost` on the MKL list went from "not reproduced" to "reproduced".
-- `ordered` left the OpenBLAS list.
+- `bbmle` on the MKL list went from "reproduced" to "not reproduced".
+- `dbd` on the MKL list went from "partly reproduced, all of it also in
+  reference" to "reproduced, part of it also in reference".
+- `fitHeavyTail` on the MKL list went from "not reproduced" to "reproduced".
+- `magi` on the MKL list went from "partly reproduced, all of it also in
+  reference" to "reproduced, part of it also in reference".
+- `MMEFM` on the MKL list went from "not reproduced" to "reproduced".
+- `qcluster` on the MKL list went from "not reproduced" to "reproduced".
+- `thief` joined the MKL list.
+- `covsim` joined the OpenBLAS list.
+- `eigencore` left the MKL list.
 
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/48009517753
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/48234221337
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
