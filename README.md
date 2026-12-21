@@ -210,54 +210,58 @@ at CRAN on a web request shows as not reproduced when the request works here.
 <!-- daily results, rewritten by the evaluate workflow: start -->
 Every day the publish workflow rebuilds the arms, and the evaluate workflow
 repeats this comparison in the new images for CRAN's OpenBLAS, MKL, BLIS and
-clang23 lists and rewrites this section. The [run of 2026-12-19][daily-run]
-used R-devel r91120 on Debian testing, the CRAN snapshot of 2026-12-18 and
-CRAN's lists as of 2026-12-19 21:50 GMT.
+clang23 lists and rewrites this section. The [run of 2026-12-20][daily-run]
+used R-devel r91124 on Debian testing, the CRAN snapshot of 2026-12-19 and
+CRAN's lists as of 2026-12-20 22:53 GMT.
 
 | CRAN's list | Package | CRAN's result | Result here |
 |---|---|---|---|
-| OpenBLAS | 19 packages | | 1 partly reproduced, 2 different problem, 16 not reproduced |
-| MKL | 24 packages | | 11 reproduced, 1 partly reproduced, 2 different problem, 10 not reproduced |
+| OpenBLAS | 19 packages | | 2 different problem, 17 not reproduced |
+| MKL | 24 packages | | 5 reproduced, 3 partly reproduced, 2 different problem, 14 not reproduced |
 | BLIS | `COMPoissonReg` 0.8.2 | re-building of vignette outputs: ERROR | not reproduced |
 | BLIS | `covsim` 1.2.0 | tests testthat.R: ERROR | different problem, all of it also in reference |
 | BLIS | `geosmooth` 0.2.1 | tests testthat.R: ERROR | not reproduced |
-| BLIS | `INLAvaan` 0.4.2 | tests testthat.R: ERROR | reproduced (`blis-zen3`)<br>not reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-haswell`, `blis-skx`) |
+| BLIS | `INLAvaan` 0.4.2 | tests testthat.R: ERROR | reproduced (`blis-zen3`)<br>not reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-haswell`) |
+| BLIS | `koma` 0.4.2 | tests testthat.R: ERROR | same step, different result (`blis-fedora-skx`)<br>not reproduced (`blis-fedora-haswell`, `blis-fedora-zen3`, `blis-haswell`, `blis-zen3`) |
 | BLIS | `PLNmodels` 1.3.2 | tests testthat.R: ERROR | not reproduced |
 | BLIS | `rstpm2` 1.7.1 | tests testthat.R: ERROR | not reproduced |
 | BLIS | `SICoxCURE` 0.1.0 | tests testthat.R: ERROR | not reproduced |
 | BLIS | `simtrial` 1.1.0 | tests testthat.R: ERROR | not reproduced |
-| BLIS | `VFP` 1.5 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-zen3`)<br>not reproduced (`blis-haswell`, `blis-skx`) |
+| BLIS | `VFP` 1.5 | tests testthat.R: ERROR | reproduced (`blis-fedora-haswell`, `blis-fedora-skx`, `blis-fedora-zen3`, `blis-zen3`)<br>not reproduced (`blis-haswell`) |
 | clang23 | none listed | | |
 
-The MKL checks ran on an AMD EPYC 7763, except `AnimalSequences`, `covsim`,
-`dbd`, `fungible`, `magi`, `MMEFM`, `qcluster` and `SynergyLMM` on an AMD EPYC
-9V45 and `causalDisco`, `cvxoptdes`, `fitHeavyTail`, `ISwR`, `mig`, `popdemo`,
-`simtrial` and `wsMed` on an Intel Xeon 6975P-C. MKL runs its AVX2 and AVX-512
-code only on Intel CPUs, so an MKL result can change with the runner.
+The MKL checks ran on an AMD EPYC 9V74, except `AnimalSequences`, `covsim`,
+`dbd`, `fungible`, `ISwR`, `mig`, `popdemo` and `SynergyLMM` on an INTEL XEON
+PLATINUM 8573C and `bbmle`, `Crossover`, `enrichedrf`, `GeoModels`, `magi`,
+`MMEFM`, `qcluster` and `thief` on an Intel Xeon 6975P-C. MKL runs its AVX2
+and AVX-512 code only on Intel CPUs, so an MKL result can change with the
+runner.
 
 A BLIS entry is checked once for each BLIS build and kernel set. `blis-zen3`
 is Debian's BLIS with the zen3 kernels, and `blis-fedora-haswell` is Fedora's
 BLIS and LAPACK, as at CRAN, with the haswell kernels.
 
-These entries changed since the run of 2026-12-18.
+No results came from `blis-skx` this time.
 
-- `SICoxCURE` joined the BLIS list.
-- `simtrial` on the BLIS list went from "reproduced, all of it also in
-  reference" to "not reproduced" in `blis-fedora-haswell`, `blis-fedora-skx`,
-  `blis-fedora-zen3`, `blis-haswell`, `blis-skx` and `blis-zen3`.
-- `dbd` on the MKL list went from "partly reproduced, all of it also in
-  reference" to "reproduced, part of it also in reference".
-- `magi` on the MKL list went from "partly reproduced, all of it also in
-  reference" to "reproduced, part of it also in reference".
-- `MMEFM` on the MKL list went from "not reproduced" to "reproduced".
-- `qcluster` on the MKL list went from "not reproduced" to "reproduced".
-- `simtrial` on the MKL list went from "reproduced, all of it also in
-  reference" to "not reproduced".
-- `SICoxCURE` joined the OpenBLAS list.
-- `simtrial` on the OpenBLAS list went from "reproduced, all of it also in
-  reference" to "not reproduced".
+These entries changed since the run of 2026-12-19.
 
-[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/50549206692
+- `koma` joined the BLIS list.
+- `bbmle` on the MKL list went from "reproduced" to "not reproduced".
+- `dbd` on the MKL list went from "reproduced, part of it also in reference"
+  to "partly reproduced, all of it also in reference".
+- `enrichedrf` on the MKL list went from "reproduced" to "not reproduced".
+- `fitHeavyTail` on the MKL list went from "not reproduced" to "reproduced".
+- `GWRLASSO` joined the MKL list.
+- `magi` on the MKL list went from "reproduced, part of it also in reference"
+  to "partly reproduced, all of it also in reference".
+- `MMEFM` on the MKL list went from "reproduced" to "not reproduced".
+- `qcluster` on the MKL list went from "reproduced" to "not reproduced".
+- `thief` on the MKL list went from "reproduced" to "not reproduced".
+- `enrichedrf` on the OpenBLAS list went from "partly reproduced" to "not
+  reproduced".
+- `simtrial` left the MKL list.
+
+[daily-run]: https://github.com/coatless/docker-r-check/actions/runs/50691596663
 <!-- daily results: end -->
 
 ### Every list, 2026-10-04 to 2026-10-07
