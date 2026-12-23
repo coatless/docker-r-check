@@ -10,8 +10,8 @@ name: publish
 # arm64 arm builds its own base, for its own architecture.
 #
 # A run starts every day and builds on Debian testing, with the newest
-# R-devel and QA revisions. It then starts the evaluate workflow on the new
-# images and deletes images that are older than KEEP_DAYS.
+# R-devel and QA revisions. It then deletes images that are older than
+# KEEP_DAYS. On a day when an arm does not build, its last image stays.
 #
 # A run started by hand, from the Actions page or with
 # `gh workflow run publish.yml`, can build on Debian stable. Those images are
@@ -41,10 +41,6 @@ on:
         type: choice
         options: [default, "30", "60", "90", never]
         default: default
-      evaluate:
-        description: Start the evaluate workflow on the new images, as the daily run does
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -260,9 +256,8 @@ jobs:
                   --label "org.opencontainers.image.base.name=$BASE"
                   --label "org.opencontainers.image.base.digest=${BASE#*@}")
           fi
-          # The source label is what ties the image to this repository, and
-          # the evaluate workflow reads the revisions and the suite from the
-          # other labels.
+          # The source label is what ties the image to this repository. The
+          # others say what is in it.
           docker build --progress=plain --platform "linux/$arch" --target standalone \
             "${base[@]}" \
             --build-arg ALLOW_NON_AMD64="$([ "$arch" = amd64 ] || echo 1)" \
@@ -317,8 +312,8 @@ jobs:
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           name="$ARM"; [ "$SUITE" = testing ] || name="$ARM-$SUITE"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          # The dated tags go first. The tag the evaluation and 01-pull.sh
-          # use moves last, once the others are in place.
+          # The dated tags go first. The arm's own tag, the one checks use,
+          # moves last, once the others are in place.
           for tag in "$name-$DATE" "$name-r$R_REV" "$name"; do
             docker tag "rcc-standalone:$ARM" "$repo:$tag"
             docker push --quiet "$repo:$tag"
@@ -350,25 +345,4 @@ jobs:
       - name: delete old images
         env:
           GH_TOKEN: ${{ github.token }}
-        run: eval/prune.sh "$KEEP_DAYS"
-
-  # The daily run goes on to compare the new images with CRAN's results.
-  evaluate:
-    needs: [pin, image]
-    if: always() && needs.pin.result == 'success' && (github.event_name == 'schedule' || inputs.evaluate)
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      actions: write
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: start the evaluate workflow
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          . eval/run.env
-          # Only the results on Debian testing go into README.md.
-          readme=false; [ "$SUITE" != testing ] || readme=true
-          gh workflow run evaluate.yml --ref "$GITHUB_REF_NAME" \
-            -f kinds="$DAILY_KINDS" -f images=published -f suite="$SUITE" -f readme="$readme"
+        run: .github/prune.sh "$KEEP_DAYS"

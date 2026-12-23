@@ -1,7 +1,7 @@
 #!/bin/bash
 # Delete published images that are older than a number of days.
 #
-#   eval/prune.sh <30|60|90|never> [--dry-run]
+#   .github/prune.sh <30|60|90|never> [--dry-run]
 #
 # An image is a version of the container package ghcr.io/<owner>/<repository>.
 # One is kept when it is younger than the limit, or when it carries a tag
