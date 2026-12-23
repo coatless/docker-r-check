@@ -68,10 +68,10 @@ ARG QA_SVN_REV=
 ## prepare sources if not mounted so we can cache long pulls (mostly relevant to remote places like NZ ;))
 ## The recommended packages come over HTTPS, with rsync as the fallback,
 ## because CRAN's rsync server limits its connections. The SVN server refuses
-## a connection now and then, so a checkout is tried up to four times.
+## a connection now and then, so a checkout is tried up to six times.
 COPY fetch-recommended.sh /opt/rcheck/fetch-recommended.sh
 RUN mkdir -p /src && \
-    co() { n=0; until svn co ${3:+-r "$3"} "$1" "$2"; do n=$((n + 1)); [ "$n" -lt 4 ] || return 1; svn cleanup "$2" 2>/dev/null || true; sleep $((n * 30)); done; } && \
+    co() { n=0; until svn co ${3:+-r "$3"} "$1" "$2"; do n=$((n + 1)); [ "$n" -lt 6 ] || return 1; svn cleanup "$2" 2>/dev/null || true; sleep $((n * 30)); done; } && \
     co https://svn.r-project.org/R-dev-web/trunk/CRAN/QA/Kurt /src/QA "${QA_SVN_REV}" && \
     co https://svn.r-project.org/R/trunk /src/R "${R_SVN_REV}" && ( sh /opt/rcheck/fetch-recommended.sh /src/R || ( cd /src/R && tools/rsync-recommended ) ) && \
     ( cd /src/R && svn info --show-item revision > /etc/rcheck-r-svn-rev ) && \

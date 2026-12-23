@@ -174,12 +174,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          . .github/retry.sh
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           name=base; [ "$SUITE" = testing ] || name="base-$SUITE"
-          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          retry docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
           for tag in "$name-$DATE" "$name"; do
             docker tag rcc-base "$repo:$tag"
-            docker push --quiet "$repo:$tag"
+            retry docker push --quiet "$repo:$tag"
           done
           image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$repo:$name")
           case "$image" in "$repo@sha256:"*) ;; *) echo "no digest for $repo:$name: $image"; exit 1 ;; esac
@@ -240,6 +241,7 @@ jobs:
       - name: build the arm
         run: |
           set -o pipefail
+          . .github/retry.sh
           # Every job downloads the same sources. Do not start them all in
           # the same second.
           sleep $((RANDOM % 90))
@@ -251,7 +253,7 @@ jobs:
           base=()
           if [ "$arch" = amd64 ]; then
             [ -n "$BASE" ] || { echo "the base image did not build, so this arm is not built"; exit 1; }
-            docker pull --quiet "$BASE"
+            retry docker pull --quiet "$BASE"
             base=(--build-context "base=docker-image://$BASE"
                   --label "org.opencontainers.image.base.name=$BASE"
                   --label "org.opencontainers.image.base.digest=${BASE#*@}")
@@ -309,14 +311,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          . .github/retry.sh
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           name="$ARM"; [ "$SUITE" = testing ] || name="$ARM-$SUITE"
-          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          retry docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
           # The dated tags go first. The arm's own tag, the one checks use,
           # moves last, once the others are in place.
           for tag in "$name-$DATE" "$name-r$R_REV" "$name"; do
             docker tag "rcc-standalone:$ARM" "$repo:$tag"
-            docker push --quiet "$repo:$tag"
+            retry docker push --quiet "$repo:$tag"
           done
           {
             echo "### pushed"
