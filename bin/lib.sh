@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2034  # the variables are used by the scripts that source this
-# Settings and helpers shared by the demo scripts.  Sourced, not executed.
+# Settings and helpers shared by the scripts in this directory.  Sourced, not executed.
 #
 # Everything here can be overridden from the environment:
 #
@@ -60,7 +60,7 @@ have_image() { "$ENGINE" image inspect "$(image "$1")" >/dev/null 2>&1; }
 
 need_image() {
     have_flavour "$1" || die "no such flavour '$1' (one of: $(flavours | tr '\n' ' '))"
-    have_image "$1" || die "$(image "$1") is not built; run demo/01-build.sh $1"
+    have_image "$1" || die "$(image "$1") is not built; run bin/build.sh $1"
 }
 
 # fetch_cran <package> <dir> downloads the current source tarball of a CRAN

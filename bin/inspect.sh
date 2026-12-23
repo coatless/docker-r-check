@@ -2,7 +2,7 @@
 # Show what an arm is. Prints its build manifest, the BLAS and LAPACK that R
 # loads, and a small numeric test whose digits differ between arms.
 #
-#   demo/02-inspect.sh reference openblas
+#   bin/inspect.sh reference openblas
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Check the same packages in several arms and compare the results.
 #
-#   demo/04-compare.sh "reference openblas" digest
-#   demo/04-compare.sh "reference openblas blis" path/to/pkg_1.0.tar.gz
+#   bin/compare.sh "reference openblas" digest
+#   bin/compare.sh "reference openblas blis" path/to/pkg_1.0.tar.gz
 #
 # The first arm is the baseline. Every other arm's 00check.log is diffed
-# against it after timings are removed. Uses demo/03-check.sh, so the per-arm
+# against it after timings are removed. Uses bin/check.sh, so the per-arm
 # output stays in results/<flavour>/<package>/.
 #
 # Every arm installs its dependencies from the same dated CRAN snapshot
@@ -23,7 +23,7 @@ for fl in "${arms[@]}"; do need_image "$fl"; done
 
 worst=0
 if [ "${RCC_COMPARE_ONLY:-0}" != 0 ]; then
-    # Compare the results of earlier demo/03-check.sh runs without rerunning
+    # Compare the results of earlier bin/check.sh runs without rerunning
     # them. Each arm's manifest.dcf records which mirror it used.
     echo "comparing existing results only (RCC_COMPARE_ONLY is set)"
 else
@@ -40,7 +40,7 @@ else
             p="$(basename "$arg")"; p="${p%%_*}"
             case "$p" in [A-Za-z]*) rm -rf "${RESULTS:?}/$fl/$p" ;; esac
         done
-        "$(dirname "$0")/03-check.sh" "$fl" "$@"
+        "$(dirname "$0")/check.sh" "$fl" "$@"
         rc=$?
         [ "$rc" -le "$worst" ] || worst=$rc
     done

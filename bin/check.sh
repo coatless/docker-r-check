@@ -1,13 +1,13 @@
 #!/bin/bash
 # Check source packages in one arm through the image's entrypoint, which runs
-# check_CRAN_incoming -n from the QA tree. It installs the package's Depends,
+# the check script from the QA tree. It installs the package's Depends,
 # Imports, LinkingTo and Suggests, then runs R CMD check under xvfb-run with
 # the QA tree's check.Renviron.
 #
-#   demo/03-check.sh <flavour> <package-name | path/to/pkg_x.y.tar.gz>...
+#   bin/check.sh <flavour> <package-name | path/to/pkg_x.y.tar.gz>...
 #
-#   demo/03-check.sh reference digest
-#   RCC_MODE=incoming demo/03-check.sh openblas ~/src/mypkg_1.0.tar.gz
+#   bin/check.sh reference digest
+#   RCC_MODE=incoming bin/check.sh openblas ~/src/mypkg_1.0.tar.gz
 #
 # RCC_MODE sets the kind of check.
 #   regular   (default) plain R CMD check, as in CRAN's additional checks.
@@ -26,10 +26,15 @@
 #   BLIS_ARCH_TYPE       pins the BLIS kernel set, for example haswell.
 #   MKL_*                MKL settings such as MKL_CBWR=COMPATIBLE are passed
 #                        on. MKL also picks its code from the CPU.
-#   RCC_RUNNER=dir       checks through tools::check_packages_in_dir(), with
-#                        check-CRAN-incoming from the QA tree. It checks
-#                        RCC_NCPUS packages at a time, by default one per
-#                        core.
+#   RCC_RUNNER=dir       (default) checks through
+#                        tools::check_packages_in_dir(), with
+#                        check-CRAN-incoming from the QA tree. It installs and
+#                        checks RCC_NCPUS packages at a time, by default one
+#                        per core.
+#   RCC_RUNNER=single    uses the older check_CRAN_incoming, which takes one
+#                        package at a time. The two gave the same results on
+#                        16 packages, in 15 minutes and in 96. It is the
+#                        default for RCC_ISOLATE=1 and RCC_NETWORK=none.
 #   RCC_ISOLATE=1        checks a package whose code is not trusted. A first
 #                        container installs the dependencies with the network
 #                        on, reading the package's DESCRIPTION and running
@@ -116,11 +121,16 @@ chmod 0755 "$stage"; chmod 0644 "$stage"/*.tar.gz
 env_args=()
 # An arm can choose the runner itself, as valgrind does, so the manifest
 # takes it from what the entrypoint prints.
-runner="${RCC_RUNNER:-}"
+# Without the network the newer script cannot read the package index, so a
+# check that is cut off uses the older one.
+runner="${RCC_RUNNER:-dir}"
+if [ -z "${RCC_RUNNER:-}" ] && { [ "${RCC_ISOLATE:-0}" != 0 ] || [ "${RCC_NETWORK:-}" = none ]; }; then
+    runner=single
+fi
 case "$runner" in
-"")  ;;
-dir) env_args+=(-e RCC_RUNNER=dir) ;;
-*)   die "RCC_RUNNER must be 'dir' or unset, not '$runner'" ;;
+single) ;;
+dir)    env_args+=(-e RCC_RUNNER=dir) ;;
+*)      die "RCC_RUNNER must be 'dir' or 'single', not '$runner'" ;;
 esac
 [ -n "${RCC_NCPUS:-}" ] && env_args+=(-e "RCC_NCPUS=$RCC_NCPUS")
 

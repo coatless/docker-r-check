@@ -2,7 +2,7 @@
 # Check that this host can build and run the amd64 check images, and say
 # whether it will do so natively or under emulation.
 #
-#   demo/00-preflight.sh
+#   bin/preflight.sh
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 

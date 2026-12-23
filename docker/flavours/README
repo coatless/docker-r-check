@@ -18,7 +18,7 @@ One file per arm, sourced by docker/flavour-setup.sh inside the image.
 flavour-setup.sh sets RCC_SUITE to testing or stable, whichever the image is
 built on, and RCC_CODENAME to the release's name, before it reads the file.
 An arm whose packages differ between the two tests RCC_SUITE, as blis.env
-does. The workflows and the demo scripts also read the file outside an image,
+does. The workflows and the scripts in bin/ also read the file outside an image,
 where neither is set, so give both a default.
 
 An arm can also export variables that Rconf reads from the environment, as

@@ -2,7 +2,7 @@
 # Pull published images in place of building them, and give each the name
 # the other scripts use, rcc-standalone:<flavour>.
 #
-#   demo/01-pull.sh reference openblas
+#   bin/pull.sh reference openblas
 #
 # RCC_REGISTRY says where the images are. The newest image of an arm is
 # pulled. RCC_IMAGE_DATE picks the build of one day, for example 2026-10-14,
