@@ -26,8 +26,20 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 COPY aasc.sources /etc/apt/sources.list.d/aasc.sources
 COPY aasc-archive.pgp /etc/apt/keyrings/aasc-archive.pgp
 
-## install rcheckserver
-RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get -y install rcheckserver
+## TeX Live's manuals would take up a quarter of the image. The packages they
+## come in are installed without them.
+RUN echo 'path-exclude=/usr/share/doc/texlive-doc/*' > /etc/dpkg/dpkg.cfg.d/texlive-doc
+
+## install rcheckserver. The list holds every package that installing it in one
+## go brings in. Large parts of it are installed first, because several layers
+## download faster than one.
+RUN apt-get update -qq && \
+    apt-get -s install rcheckserver | sed -n 's/^Inst \([^ ]*\) .*/\1/p' > /etc/rcheckserver.list && \
+    grep -qx rcheckserver /etc/rcheckserver.list && \
+    DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get -y install --no-install-recommends texlive-fonts-extra
+RUN DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get -y install --no-install-recommends texlive-full
+RUN DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get -y install --no-install-recommends default-jdk r-base-dev
+RUN DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get -y install $(cat /etc/rcheckserver.list)
 ## add source repos
 RUN sed -i 's/^Types: deb/\0 deb-src/g' /etc/apt/sources.list.d/debian.sources && apt-get update -qq && DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get -y build-dep r-base
 ## setup locales
