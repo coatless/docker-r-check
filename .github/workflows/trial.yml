@@ -1,106 +1,20 @@
 name: trial
 
-# Compare a smaller base image with the published one, in download time,
-# installed packages and check results.
+# Delete the package the size comparison used.
 on:
   push:
     branches: [evaluate]
 
 permissions:
-  contents: read
-  packages: read
-
-env:
-  SCRATCH: ghcr.io/coatless/docker-r-check-trial:gzip
+  packages: write
 
 jobs:
-  base:
+  delete:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    permissions:
-      contents: read
-      packages: write
     steps:
-      - uses: actions/checkout@v5
-      - run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "${{ github.token }}"
-      - name: build and push
+      - env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          . .github/retry.sh
-          docker buildx create --use --driver docker-container
-          retry docker buildx build --progress=plain --platform linux/amd64 --target base \
-            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --output "type=image,name=$SCRATCH,push=true" docker/ > build.log 2>&1 || { tail -n 80 build.log; exit 1; }
-          tail -n 30 build.log
-
-  pull:
-    needs: base
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        image: ["docker-r-check:base-2026-12-23", "docker-r-check-trial:gzip"]
-        round: [1, 2, 3]
-    env:
-      IMAGE: ghcr.io/coatless/${{ matrix.image }}
-    steps:
-      - run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "${{ github.token }}"
-      - name: pull
-        run: |
-          start=$(date +%s)
-          docker pull --quiet "$IMAGE"
-          echo "RESULT $IMAGE $(($(date +%s) - start)) seconds, $(docker image inspect --format '{{.Size}}' "$IMAGE") bytes on disk"
-      - name: packages
-        if: matrix.round == 1
-        run: |
-          docker run --rm "$IMAGE" dpkg-query -W -f '${Package}\t${Version}\t${db:Status-Status}\n' | sort > packages.tsv
-          docker run --rm "$IMAGE" sh -c 'dpkg --audit; find /usr -xtype l | sort' > links.txt
-          echo "name=packages-$(tr -c 'a-z0-9\n' - <<< "$IMAGE")" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
-        if: matrix.round == 1
-        with:
-          name: ${{ env.name }}
-          path: |
-            packages.tsv
-            links.txt
-
-  check:
-    needs: base
-    runs-on: ubuntu-24.04
-    timeout-minutes: 340
-    strategy:
-      fail-fast: false
-      matrix:
-        container: [published, smaller]
-    env:
-      CONTAINER: ${{ matrix.container }}
-      CRAN_MIRROR: https://packagemanager.posit.co/cran/2026-12-22
-    steps:
-      - uses: actions/checkout@v5
-      - run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "${{ github.token }}"
-      - name: get the container
-        run: |
-          . .github/retry.sh
-          if [ "$CONTAINER" = published ]; then
-            retry docker pull --quiet ghcr.io/coatless/docker-r-check:reference-2026-12-23
-            docker tag ghcr.io/coatless/docker-r-check:reference-2026-12-23 rcc-standalone:reference
-          else
-            retry docker pull --quiet "$SCRATCH"
-            docker build --progress=plain --platform linux/amd64 --target standalone \
-              --build-context "base=docker-image://$SCRATCH" \
-              --build-arg DEBIAN_TAG=testing --build-arg RCC_FLAVOUR=reference \
-              --build-arg R_SVN_REV=91149 --build-arg QA_SVN_REV=7033 \
-              --build-arg MAKEFLAGS=-j4 --build-arg BUILD_DATE=2026-12-24 \
-              -t rcc-standalone:reference docker/ > build.log 2>&1 || { tail -n 80 build.log; exit 1; }
-          fi
-          docker run --rm --entrypoint cat rcc-standalone:reference /etc/rcheck/manifest.txt
-      - name: check
-        run: bin/check.sh reference tikzDevice xtable actuar exams texreg kableExtra vcd rticles minpack.lm
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: checks-${{ matrix.container }}
-          path: |
-            results/**/00check.log
-            results/**/00install.out
-            results/**/manifest.dcf
+          p=/users/coatless/packages/container/docker-r-check-trial
+          gh api "$p/versions?per_page=100" --jq '.[]|[.id,.created_at,(.metadata.container.tags|join(","))]|@tsv'
+          gh api --method DELETE "$p"
