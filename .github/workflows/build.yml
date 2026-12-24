@@ -140,8 +140,8 @@ jobs:
               "dpkg-query -Wf '\${Installed-Size}\t\${Package}\n' | grep -E 'texlive|context' | awk '{s+=\$1; n++} END {printf \"%d packages, %.2f GiB\\n\", n, s/1048576}'"
           } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
-  # Build each arm with R inside, on Debian testing and on stable, and report
-  # the BLAS and LAPACK R loads.
+  # Build each arm with R inside and report the BLAS and LAPACK R loads. Debian
+  # stable is left out because rcheckserver needs Arrow, which stable lacks.
   standalone:
     # The arm64 arm builds on an arm64 runner, the others on x86.
     runs-on: ${{ matrix.flavour == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
@@ -152,12 +152,8 @@ jobs:
       # so do not ask for more runners at once than it hands out.
       max-parallel: 10
       matrix:
-        debian: [testing, stable]
+        debian: [testing]
         flavour: [reference, openblas, atlas, mkl, blis, blisfedora, clang23, nold, lto, gccsan, clangsan, valgrind, arm64]
-        exclude:
-          # Its Fedora binary needs the glibc of testing.
-          - debian: stable
-            flavour: blisfedora
     steps:
       - uses: actions/checkout@v5
 
